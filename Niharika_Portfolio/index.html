@@ -6,292 +6,619 @@
   <title>Paupalli Niharika &mdash; Software / Frontend Developer</title>
   <meta
     name="description"
-    content="Interactive 3D Portfolio of Paupalli Niharika, Software / Frontend Developer from ChettuPalli skilled in Python, HTML, CSS, SQL, and Aptitude."
+    content="3D Portfolio of Paupalli Niharika, Software / Frontend Developer from ChettuPalli skilled in Python, HTML, CSS, SQL, and Aptitude."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
-  <!-- Fullscreen Morphing 3D Liquid Sculpture Canvas -->
+  <!-- Fullscreen Interactive 3D Wireframe & Particle Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Ceramic Grain & Soft Radial Vignette -->
-  <div class="grain-layer" aria-hidden="true"></div>
+  <!-- Ambient Aura Glow Orbs -->
+  <div class="aura-layer" aria-hidden="true">
+    <div class="aura-orb aura-1"></div>
+    <div class="aura-orb aura-2"></div>
+  </div>
 
-  <!-- Minimal Floating Top Bar (No Standard Navbar) -->
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <a href="#hero" class="studio-mark">
-        <span class="mark-orb" aria-hidden="true"></span>
-        <span>Paupalli Niharika</span>
+  <!-- Sticky Glass Header (Inspired by Reference Dossier Bar) -->
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <a href="#home" class="brand-lockup">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-wordmark">Paupalli Niharika</span>
       </a>
 
-      <div class="top-controls">
-        <span class="location-tag">ChettuPalli</span>
+      <nav class="floating-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-pill is-active" data-section="home">HOME</a>
+        <a href="#about" class="nav-pill" data-section="about">ABOUT</a>
+        <a href="#skills" class="nav-pill" data-section="skills">SKILLS</a>
+        <a href="#projects" class="nav-pill" data-section="projects">PROJECTS</a>
+        <a href="#contact" class="nav-pill" data-section="contact">CONTACT</a>
+      </nav>
 
+      <div class="header-actions">
         <div class="theme-swatches" role="group" aria-label="Theme color presets">
-          <button type="button" class="swatch swatch-dark is-selected" data-theme-pick="dark" title="Midnight Blue (Dark)" aria-label="Midnight Blue theme"></button>
-          <button type="button" class="swatch swatch-plum" data-theme-pick="plum" title="Royal Plum (Dark)" aria-label="Royal Plum theme"></button>
+          <button type="button" class="swatch swatch-dark is-selected" data-theme-pick="dark" title="Midnight Aurora (Dark)" aria-label="Midnight Aurora theme"></button>
+          <button type="button" class="swatch swatch-plum" data-theme-pick="plum" title="Velvet Plum (Dark)" aria-label="Velvet Plum theme"></button>
           <button type="button" class="swatch swatch-teal" data-theme-pick="teal" title="Botanical Teal (Dark)" aria-label="Botanical Teal theme"></button>
-          <button type="button" class="swatch swatch-light" data-theme-pick="light" title="Cream Linen (Light)" aria-label="Cream Linen theme"></button>
-          <button type="button" class="swatch swatch-arctic" data-theme-pick="arctic" title="Arctic Mist (Light)" aria-label="Arctic Mist theme"></button>
+          <button type="button" class="swatch swatch-light" data-theme-pick="light" title="Warm Paper (Light)" aria-label="Warm Paper theme"></button>
         </div>
 
         <button
-          class="theme-switch"
+          class="theme-toggle-btn"
           id="theme-toggle"
           type="button"
-          aria-label="Toggle dark or light theme"
+          aria-label="Switch to light theme"
           title="Toggle Dark / Light Theme"
         >
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span id="theme-label">Midnight Blue</span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <a href="#contact" class="cta-pill header-cta">GET IN TOUCH</a>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-  </div>
+
+    <!-- Mobile Dropdown -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </header>
 
   <main>
-    <!-- Centered Cinematic Hero Over Live 3D Sculpture -->
-    <section class="hero" id="hero">
-      <div class="container hero-center">
-        <p class="hero-kicker">Software / Frontend Developer &bull; ChettuPalli</p>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <!-- Top Metadata Strip -->
+      <div class="hero-meta-strip">
+        <div class="container meta-strip-inner">
+          <span>( SOFTWARE / FRONTEND DEVELOPER )</span>
+          <span class="meta-accent">PYTHON &middot; SQL &middot; WEB &middot; APTITUDE &#10022; 2026</span>
+          <span>CHETTUPALLI &middot; IN</span>
+        </div>
+      </div>
 
-        <h1 class="hero-display">
-          Paupalli <em>Niharika</em>
+      <div class="container hero-stage">
+        <!-- Floating Wide-Desktop Chips -->
+        <div class="float-chip chip-left" aria-hidden="true">&lt;/&gt; PYTHON.PY</div>
+        <div class="float-chip chip-right" aria-hidden="true">SQL &amp; LOGIC</div>
+        <div class="float-chip chip-bottom" aria-hidden="true">HTML &amp; CSS 3D</div>
+
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          AVAILABLE FOR OPPORTUNITIES
+        </div>
+
+        <!-- Double-Ringed Orbital 3D Monogram Medallion -->
+        <div class="orbital-medallion" id="orbital-medallion" title="Move cursor for 3D tilt">
+          <div class="orbit-ring orbit-outer"></div>
+          <div class="orbit-ring orbit-inner"></div>
+          <div class="medallion-core">
+            <span class="medallion-letters">PN</span>
+            <span class="medallion-sub">3D</span>
+          </div>
+          <span class="medallion-status" aria-hidden="true"></span>
+        </div>
+
+        <p class="hero-greeting">HI, I'M</p>
+
+        <h1 class="hero-title">
+          Paupalli <span class="gradient-name">Niharika</span>
         </h1>
 
-        <p class="hero-lead">
-          Crafting expressive, responsive web interfaces and structured software with
+        <div class="typing-pill" aria-live="polite">
+          <span class="prompt">&gt;_</span>
+          <span id="typing-role">Software / Frontend Developer</span>
+          <span class="caret" aria-hidden="true">|</span>
+        </div>
+
+        <p class="hero-bio">
+          Crafting responsive, interactive web interfaces and clean software logic with
           <strong>Python</strong>, <strong>HTML</strong>, <strong>CSS</strong>, <strong>SQL</strong>,
-          and sharp <strong>Aptitude</strong>.
+          and sharp <strong>Aptitude</strong> from <strong>ChettuPalli</strong>.
         </p>
 
-        <div class="hero-cta-row">
-          <a href="#skills-stage" class="pill-btn pill-primary">Explore 3D Skill Ring</a>
-          <a href="#contact" class="pill-btn pill-soft">Call / WhatsApp &bull; 78010 13752</a>
+        <!-- Contact Chips & CTAs -->
+        <div class="hero-info-pills">
+          <a href="tel:+917801013752" class="info-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            78010 13752
+          </a>
+          <span class="info-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            ChettuPalli
+          </span>
         </div>
 
-        <p class="sculpture-hint">Move or drag across the canvas to sculpt the 3D sphere</p>
+        <div class="hero-cta-group">
+          <a href="#projects" class="cta-pill cta-primary">View Projects</a>
+          <a href="tel:+917801013752" class="cta-pill cta-teal">Call 78010 13752</a>
+          <a href="https://wa.me/917801013752?text=Hi%20Paupalli%20Niharika%2C%20I%20visited%20your%203D%20portfolio!" target="_blank" rel="noopener noreferrer" class="cta-pill cta-glass">WhatsApp &#8599;</a>
+        </div>
+
+        <!-- Core Tech & Competencies 2x2 Preview -->
+        <p class="mini-grid-label">( CORE TECH &amp; COMPETENCIES )</p>
+        <div class="hero-core-grid">
+          <div class="glass-panel tilt-card core-mini-card" data-tilt>
+            <span class="mini-icon">PY</span>
+            <div>
+              <strong>Python</strong>
+              <span>Scripting &amp; Logic</span>
+            </div>
+          </div>
+          <div class="glass-panel tilt-card core-mini-card" data-tilt>
+            <span class="mini-icon">SQL</span>
+            <div>
+              <strong>SQL</strong>
+              <span>Queries &amp; Schemas</span>
+            </div>
+          </div>
+          <div class="glass-panel tilt-card core-mini-card" data-tilt>
+            <span class="mini-icon">&lt;/&gt;</span>
+            <div>
+              <strong>HTML &amp; CSS</strong>
+              <span>Responsive 3D UI</span>
+            </div>
+          </div>
+          <div class="glass-panel tilt-card core-mini-card" data-tilt>
+            <span class="mini-icon">APT</span>
+            <div>
+              <strong>Aptitude</strong>
+              <span>Quantitative &amp; Logic</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-anchor">SCROLL &darr;</a>
       </div>
-    </section>
 
-    <!-- Interactive 3D Revolving Skill Ring (Not a Standard Card Grid) -->
-    <section class="section" id="skills-stage">
-      <div class="container">
-        <div class="editorial-head">
-          <span class="head-note">Interactive 3D Ring</span>
-          <h2>Core <em>Capabilities</em></h2>
-          <p>Click any orbiting card or use the controls to rotate the 3D skill carousel.</p>
-        </div>
-
-        <div class="carousel-wrapper">
-          <div class="carousel-viewport">
-            <div class="carousel-ring" id="skill-ring">
-              <article class="ring-card is-active" data-index="0">
-                <span class="ring-badge">01 &middot; Backend &amp; Logic</span>
-                <h3>Python</h3>
-                <p>Clean scripting, algorithmic problem solving, data structures, and reliable automation.</p>
-                <div class="ring-chips">
-                  <span>Algorithms</span>
-                  <span>OOP</span>
-                  <span>Scripting</span>
-                </div>
-              </article>
-
-              <article class="ring-card" data-index="1">
-                <span class="ring-badge">02 &middot; Web Structure</span>
-                <h3>HTML</h3>
-                <p>Semantic document architecture, accessible forms, SEO-ready structure, and clean DOM.</p>
-                <div class="ring-chips">
-                  <span>HTML5</span>
-                  <span>Semantics</span>
-                  <span>Accessibility</span>
-                </div>
-              </article>
-
-              <article class="ring-card" data-index="2">
-                <span class="ring-badge">03 &middot; Visual Craft</span>
-                <h3>CSS</h3>
-                <p>Responsive Flexbox &amp; Grid layouts, custom theme systems, motion, and 3D transforms.</p>
-                <div class="ring-chips">
-                  <span>Grid &amp; Flex</span>
-                  <span>3D Space</span>
-                  <span>Theming</span>
-                </div>
-              </article>
-
-              <article class="ring-card" data-index="3">
-                <span class="ring-badge">04 &middot; Databases</span>
-                <h3>SQL</h3>
-                <p>Relational modeling, complex multi-table joins, filtering, aggregations, and clean queries.</p>
-                <div class="ring-chips">
-                  <span>Joins</span>
-                  <span>Queries</span>
-                  <span>Schemas</span>
-                </div>
-              </article>
-
-              <article class="ring-card" data-index="4">
-                <span class="ring-badge">05 &middot; Problem Solving</span>
-                <h3>Aptitude</h3>
-                <p>Strong quantitative reasoning, logical deduction, pattern analysis, and fast debugging.</p>
-                <div class="ring-chips">
-                  <span>Quantitative</span>
-                  <span>Logic</span>
-                  <span>Analytical</span>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="carousel-controls">
-            <button type="button" class="nav-circle" id="ring-prev" aria-label="Previous skill">
-              &larr;
-            </button>
-            <div class="ring-dots" id="ring-dots" aria-label="Select skill">
-              <button type="button" class="ring-dot active" data-goto="0" aria-label="Python"></button>
-              <button type="button" class="ring-dot" data-goto="1" aria-label="HTML"></button>
-              <button type="button" class="ring-dot" data-goto="2" aria-label="CSS"></button>
-              <button type="button" class="ring-dot" data-goto="3" aria-label="SQL"></button>
-              <button type="button" class="ring-dot" data-goto="4" aria-label="Aptitude"></button>
-            </div>
-            <button type="button" class="nav-circle" id="ring-next" aria-label="Next skill">
-              &rarr;
-            </button>
-          </div>
+      <!-- Horizontal Editorial Marquee -->
+      <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+          <span>PAUPALLI NIHARIKA</span><span class="m-star">&#10022;</span>
+          <span>SOFTWARE / FRONTEND DEVELOPER</span><span class="m-star">&#10022;</span>
+          <span>PYTHON DEVELOPMENT</span><span class="m-star">&#10022;</span>
+          <span>HTML &amp; CSS 3D</span><span class="m-star">&#10022;</span>
+          <span>SQL QUERIES</span><span class="m-star">&#10022;</span>
+          <span>ANALYTICAL APTITUDE</span><span class="m-star">&#10022;</span>
+          <span>CHETTUPALLI</span><span class="m-star">&#10022;</span>
+          <span>PAUPALLI NIHARIKA</span><span class="m-star">&#10022;</span>
+          <span>SOFTWARE / FRONTEND DEVELOPER</span><span class="m-star">&#10022;</span>
+          <span>PYTHON DEVELOPMENT</span><span class="m-star">&#10022;</span>
+          <span>HTML &amp; CSS 3D</span><span class="m-star">&#10022;</span>
+          <span>SQL QUERIES</span><span class="m-star">&#10022;</span>
+          <span>ANALYTICAL APTITUDE</span><span class="m-star">&#10022;</span>
+          <span>CHETTUPALLI</span>
         </div>
       </div>
     </section>
 
-    <!-- Asymmetric Editorial Bento: Profile + Selected Work -->
-    <section class="section" id="story">
+    <!-- 01: About Section (Engineering Dossier) -->
+    <section class="section reveal" id="about">
       <div class="container">
-        <div class="bento-layout">
-          <article class="ceramic-card bento-story">
-            <span class="head-note">Profile &amp; Origin</span>
-            <h2>Designed in <em>ChettuPalli</em></h2>
+        <div class="dossier-header">
+          <div class="dossier-meta">
+            <span class="num-accent">01</span>
+            <span>HOLOGRAPHIC PROFILE</span>
+            <span class="meta-rule"></span>
+            <span class="meta-paren">( Engineering Dossier )</span>
+          </div>
+          <div class="dossier-title-row">
+            <h2>About <em>Me</em></h2>
+            <p>Where structured analytical logic meets interactive frontend engineering.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel tilt-card dossier-card" data-tilt>
+          <div class="dossier-card-top">
+            <div class="dossier-id">
+              <span class="mini-icon">PN</span>
+              <div>
+                <strong>Software / Frontend Developer</strong>
+                <span>Verified Developer Profile</span>
+              </div>
+            </div>
+            <span class="avail-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Available
+            </span>
+          </div>
+
+          <blockquote class="dossier-quote">
+            "Building crisp, accessible web experiences backed by clean Python logic, structured SQL data, and sharp analytical thinking."
+          </blockquote>
+
+          <div class="dossier-copy">
             <p>
-              I'm <strong>Paupalli Niharika</strong>, a <strong>Software / Frontend Developer</strong>
-              who enjoys blending thoughtful interface design with dependable engineering. From responsive
-              <strong>HTML</strong> &amp; <strong>CSS</strong> layouts to structured <strong>Python</strong>
-              and <strong>SQL</strong> workflows, I focus on clarity, usability, and detail.
+              I am <strong>Paupalli Niharika</strong>, a dedicated <strong>Software / Frontend Developer</strong>
+              based in <strong>ChettuPalli</strong>. I enjoy transforming ideas into responsive, engaging
+              web interfaces using <strong>HTML</strong> and <strong>CSS</strong> while powering logic and
+              data workflows with <strong>Python</strong> and <strong>SQL</strong>.
             </p>
-            <div class="story-highlights">
-              <div>
-                <strong>Role</strong>
-                <span>Software / Frontend Developer</span>
+            <p>
+              My foundation in quantitative and logical <strong>Aptitude</strong> helps me break down
+              problems methodically, write maintainable code, and learn new technologies rapidly.
+            </p>
+          </div>
+
+          <div class="dossier-kv-grid">
+            <div class="kv-row"><span>ROLE</span><strong>Software / Frontend Developer</strong></div>
+            <div class="kv-row"><span>BASE</span><strong>ChettuPalli</strong></div>
+            <div class="kv-row"><span>STACK</span><strong>Python, HTML, CSS, SQL</strong></div>
+            <div class="kv-row"><span>STRENGTH</span><strong>Analytical Aptitude &amp; Logic</strong></div>
+            <div class="kv-row"><span>DIRECT LINE</span><strong>78010 13752 (Call &amp; WhatsApp)</strong></div>
+          </div>
+
+          <div class="capability-checks">
+            <div class="cap-item"><span class="check-icon">&#10003;</span> Python Scripting &amp; Problem Solving</div>
+            <div class="cap-item"><span class="check-icon">&#10003;</span> Semantic HTML &amp; Responsive CSS 3D</div>
+            <div class="cap-item"><span class="check-icon">&#10003;</span> SQL Relational Database Queries</div>
+            <div class="cap-item"><span class="check-icon">&#10003;</span> Quantitative &amp; Logical Aptitude</div>
+          </div>
+        </div>
+
+        <!-- Code Snippet Window + 4 Numbered Pillar Cards -->
+        <div class="dossier-lower-grid">
+          <div class="glass-panel code-window">
+            <div class="code-titlebar">
+              <div class="traffic-dots" aria-hidden="true">
+                <span class="t-red"></span>
+                <span class="t-yellow"></span>
+                <span class="t-green"></span>
               </div>
-              <div>
-                <strong>Location</strong>
-                <span>ChettuPalli</span>
+              <span class="code-filename">&gt;_ niharika_profile.py</span>
+            </div>
+            <pre class="code-body"><code><span class="tok-var">developer</span> = {
+  <span class="tok-key">"name"</span>: <span class="tok-str">"Paupalli Niharika"</span>,
+  <span class="tok-key">"role"</span>: <span class="tok-str">"Software / Frontend Developer"</span>,
+  <span class="tok-key">"location"</span>: <span class="tok-str">"ChettuPalli"</span>,
+  <span class="tok-key">"skills"</span>: [<span class="tok-str">"Python"</span>, <span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"SQL"</span>, <span class="tok-str">"Aptitude"</span>],
+  <span class="tok-key">"contact"</span>: <span class="tok-str">"78010 13752"</span>,
+}</code></pre>
+          </div>
+
+          <div class="pillars-2x2">
+            <article class="glass-panel tilt-card pillar-card" data-tilt>
+              <span class="pillar-num">01</span>
+              <span class="mini-icon">PY</span>
+              <h3>Python</h3>
+              <p>Algorithms, OOP &amp; automation</p>
+            </article>
+            <article class="glass-panel tilt-card pillar-card" data-tilt>
+              <span class="pillar-num">02</span>
+              <span class="mini-icon">SQL</span>
+              <h3>SQL</h3>
+              <p>Schemas, joins &amp; queries</p>
+            </article>
+            <article class="glass-panel tilt-card pillar-card" data-tilt>
+              <span class="pillar-num">03</span>
+              <span class="mini-icon">UI</span>
+              <h3>HTML &amp; CSS</h3>
+              <p>Responsive &amp; 3D interfaces</p>
+            </article>
+            <article class="glass-panel tilt-card pillar-card" data-tilt>
+              <span class="pillar-num">04</span>
+              <span class="mini-icon">APT</span>
+              <h3>Aptitude</h3>
+              <p>Logical &amp; quantitative rigor</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Skills Section (Interactive Matrix with Category Filters) -->
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="dossier-header">
+          <div class="dossier-meta">
+            <span class="num-accent">02</span>
+            <span>INTERACTIVE MATRIX</span>
+            <span class="meta-rule"></span>
+            <span class="meta-paren">( Technical Stack )</span>
+          </div>
+          <div class="dossier-title-row">
+            <h2>Skills &amp; <em>Technologies</em></h2>
+            <p>Filter core capabilities across programming, frontend craft, data, and analytical reasoning.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Skill categories">
+          <button type="button" class="filter-pill is-active" data-filter="all">ALL SKILLS</button>
+          <button type="button" class="filter-pill" data-filter="frontend">FRONTEND WEB</button>
+          <button type="button" class="filter-pill" data-filter="backend">PYTHON &amp; SQL</button>
+          <button type="button" class="filter-pill" data-filter="logic">APTITUDE</button>
+        </div>
+
+        <div class="skills-matrix" id="skills-matrix">
+          <article class="glass-panel tilt-card skill-module" data-tilt data-category="backend">
+            <div class="module-head">
+              <div class="module-title-wrap">
+                <span class="outline-badge">PY</span>
+                <div>
+                  <h3>Python</h3>
+                  <span class="module-sub">Programming &amp; Logic</span>
+                </div>
               </div>
-              <div>
-                <strong>Strengths</strong>
-                <span>Python, HTML, CSS, SQL, Aptitude</span>
+              <span class="pct-pill">88%</span>
+            </div>
+            <p>Clean scripting, data structures, object-oriented principles, and algorithmic problem solving.</p>
+            <div class="progress-track"><span style="--fill: 88%"></span></div>
+            <div class="tag-row"><span>Algorithms</span><span>OOP</span><span>Scripting</span></div>
+          </article>
+
+          <article class="glass-panel tilt-card skill-module" data-tilt data-category="frontend">
+            <div class="module-head">
+              <div class="module-title-wrap">
+                <span class="outline-badge">HTML</span>
+                <div>
+                  <h3>HTML</h3>
+                  <span class="module-sub">Web Structure</span>
+                </div>
               </div>
+              <span class="pct-pill pct-complete">95%</span>
+            </div>
+            <p>Semantic HTML5 markup, accessible forms, clean DOM hierarchy, and SEO-friendly structure.</p>
+            <div class="progress-track"><span style="--fill: 95%"></span></div>
+            <div class="tag-row"><span>HTML5</span><span>Semantics</span><span>Accessibility</span></div>
+          </article>
+
+          <article class="glass-panel tilt-card skill-module" data-tilt data-category="frontend">
+            <div class="module-head">
+              <div class="module-title-wrap">
+                <span class="outline-badge">CSS</span>
+                <div>
+                  <h3>CSS</h3>
+                  <span class="module-sub">Layout &amp; 3D Styling</span>
+                </div>
+              </div>
+              <span class="pct-pill pct-complete">92%</span>
+            </div>
+            <p>Responsive Grid &amp; Flexbox, theme variables, glassmorphism, animations, and 3D transforms.</p>
+            <div class="progress-track"><span style="--fill: 92%"></span></div>
+            <div class="tag-row"><span>Flexbox / Grid</span><span>3D Transforms</span><span>Responsive</span></div>
+          </article>
+
+          <article class="glass-panel tilt-card skill-module" data-tilt data-category="backend">
+            <div class="module-head">
+              <div class="module-title-wrap">
+                <span class="outline-badge">SQL</span>
+                <div>
+                  <h3>SQL</h3>
+                  <span class="module-sub">Database Management</span>
+                </div>
+              </div>
+              <span class="pct-pill">85%</span>
+            </div>
+            <p>Relational table design, multi-table joins, filtering, aggregations, and structured querying.</p>
+            <div class="progress-track"><span style="--fill: 85%"></span></div>
+            <div class="tag-row"><span>Joins</span><span>Queries</span><span>Data Modeling</span></div>
+          </article>
+
+          <article class="glass-panel tilt-card skill-module skill-module-wide" data-tilt data-category="logic">
+            <div class="module-head">
+              <div class="module-title-wrap">
+                <span class="outline-badge">APT</span>
+                <div>
+                  <h3>Aptitude &amp; Analytical Reasoning</h3>
+                  <span class="module-sub">Problem Solving Foundation</span>
+                </div>
+              </div>
+              <span class="pct-pill">90%</span>
+            </div>
+            <p>Quantitative reasoning, logical deduction, pattern analysis, and fast systematic debugging across code and data.</p>
+            <div class="progress-track"><span style="--fill: 90%"></span></div>
+            <div class="tag-row"><span>Quantitative</span><span>Logical Reasoning</span><span>Problem Solving</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Projects Section -->
+    <section class="section reveal" id="projects">
+      <div class="container">
+        <div class="dossier-header">
+          <div class="dossier-meta">
+            <span class="num-accent">03</span>
+            <span>FEATURED BUILDS</span>
+            <span class="meta-rule"></span>
+            <span class="meta-paren">( Selected Work )</span>
+          </div>
+          <div class="dossier-title-row">
+            <h2>Selected <em>Projects</em></h2>
+            <p>Interactive frontend experiences, Python utilities, and SQL-backed workflows.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-panel tilt-card project-dossier-card" data-tilt>
+            <div class="corner-glow" aria-hidden="true"></div>
+            <div class="proj-status-row">
+              <span class="proj-live"><span class="status-dot" aria-hidden="true"></span> PROJECT 01 &middot; LIVE</span>
+              <span class="deployed-pill">FEATURED</span>
+            </div>
+            <div class="proj-title-row">
+              <span class="mini-icon">3D</span>
+              <div>
+                <h3>Interactive 3D Portfolio Showcase <span class="arrow-accent">&#8599;</span></h3>
+                <span class="proj-sub">WEBGL &middot; RESPONSIVE UI</span>
+              </div>
+            </div>
+            <p>
+              Interactive 3D portfolio featuring live Three.js wireframe polyhedra, orbital hero medallion,
+              category-filtered skills matrix, and Dark/Light theme switching.
+            </p>
+            <div class="tag-row">
+              <span>HTML</span><span>CSS 3D</span><span>Three.js</span>
             </div>
           </article>
 
-          <div class="bento-works">
-            <article class="ceramic-card work-item">
-              <span class="work-meta">Frontend &bull; WebGL</span>
-              <h3>3D Liquid Sculpture Portfolio</h3>
-              <p>Interactive morphing 3D sphere, revolving skill ring, and synchronized Espresso/Cream theme switcher.</p>
-            </article>
+          <article class="glass-panel tilt-card project-dossier-card" data-tilt>
+            <div class="corner-glow" aria-hidden="true"></div>
+            <div class="proj-status-row">
+              <span class="proj-live"><span class="status-dot" aria-hidden="true"></span> PROJECT 02 &middot; CORE</span>
+              <span class="deployed-pill">PYTHON + SQL</span>
+            </div>
+            <div class="proj-title-row">
+              <span class="mini-icon">DB</span>
+              <div>
+                <h3>Relational Query &amp; Report Utility <span class="arrow-accent">&#8599;</span></h3>
+                <span class="proj-sub">DATA LOGIC &middot; AUTOMATION</span>
+              </div>
+            </div>
+            <p>
+              Python-driven data management toolkit backed by SQL relational schemas, multi-table joins,
+              validation rules, and structured summary exports.
+            </p>
+            <div class="tag-row">
+              <span>Python</span><span>SQL</span><span>Automation</span>
+            </div>
+          </article>
 
-            <article class="ceramic-card work-item">
-              <span class="work-meta">Python &bull; SQL</span>
-              <h3>Data Query &amp; Reporting Utility</h3>
-              <p>Relational SQL database queries integrated with Python validation and structured data exports.</p>
-            </article>
-
-            <article class="ceramic-card work-item">
-              <span class="work-meta">HTML &bull; CSS &bull; Aptitude</span>
-              <h3>Interactive Aptitude Practice Studio</h3>
-              <p>Clean, distraction-free timed practice interface for quantitative and logical reasoning drills.</p>
-            </article>
-          </div>
+          <article class="glass-panel tilt-card project-dossier-card" data-tilt>
+            <div class="corner-glow" aria-hidden="true"></div>
+            <div class="proj-status-row">
+              <span class="proj-live"><span class="status-dot" aria-hidden="true"></span> PROJECT 03 &middot; WEB</span>
+              <span class="deployed-pill">APTITUDE</span>
+            </div>
+            <div class="proj-title-row">
+              <span class="mini-icon">QT</span>
+              <div>
+                <h3>Aptitude &amp; Logic Practice Hub <span class="arrow-accent">&#8599;</span></h3>
+                <span class="proj-sub">FRONTEND &middot; ANALYTICAL DRILLS</span>
+              </div>
+            </div>
+            <p>
+              Clean, responsive web interface built for timed quantitative and logical aptitude drills
+              with instant accuracy breakdown and topic review.
+            </p>
+            <div class="tag-row">
+              <span>HTML</span><span>CSS</span><span>Aptitude</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section: Two Distinct Concierge Sections (Call + WhatsApp) -->
-    <section class="section" id="contact">
+    <!-- 04: Contact Section (Two Dedicated Sections: Call + WhatsApp) -->
+    <section class="section reveal" id="contact">
       <div class="container">
-        <div class="editorial-head">
-          <span class="head-note">Direct Connect</span>
-          <h2>Start a <em>Conversation</em></h2>
-          <p>Reach <strong>Paupalli Niharika</strong> directly on <strong>78010 13752</strong> via Call or WhatsApp.</p>
+        <div class="dossier-header">
+          <div class="dossier-meta">
+            <span class="num-accent">04</span>
+            <span>DIRECT CONNECT</span>
+            <span class="meta-rule"></span>
+            <span class="meta-paren">( Call &amp; WhatsApp )</span>
+          </div>
+          <div class="dossier-title-row">
+            <h2>Get in <em>Touch</em></h2>
+            <p>Reach <strong>Paupalli Niharika</strong> in <strong>ChettuPalli</strong> via direct voice call or WhatsApp.</p>
+          </div>
         </div>
 
-        <div class="concierge-grid">
+        <div class="contact-dossier-grid">
           <!-- Dedicated Section 1: Making Calls -->
-          <section class="ceramic-card concierge-card" aria-labelledby="call-title">
-            <div class="concierge-tag tag-call">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <section class="glass-panel tilt-card contact-panel" data-tilt aria-labelledby="call-heading">
+            <div class="contact-badge call-badge">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
-              <span>Voice Call Section</span>
+              <span>VOICE CALL SECTION</span>
             </div>
 
-            <h3 id="call-title">Make a Direct Call</h3>
-            <p class="concierge-copy">
-              Available for software developer interviews, frontend collaborations, and project inquiries.
+            <h3 id="call-heading">Make a <em>Call</em></h3>
+            <p class="contact-copy">
+              Available for Software / Frontend Developer interviews, roles, and project discussions.
             </p>
 
-            <div class="number-box">
-              <span>Phone Number</span>
+            <div class="contact-row-box">
+              <span>MOBILE NUMBER</span>
               <strong>78010 13752</strong>
             </div>
 
-            <div class="concierge-actions">
-              <a href="tel:+917801013752" class="pill-btn pill-primary">Call 78010 13752</a>
-              <button type="button" class="pill-btn pill-soft" id="copy-phone-btn">Copy Number</button>
+            <div class="contact-row-box">
+              <span>LOCATION</span>
+              <strong>ChettuPalli</strong>
+            </div>
+
+            <div class="contact-btn-row">
+              <a href="tel:+917801013752" class="cta-pill cta-primary">Call 78010 13752 &#8599;</a>
+              <button type="button" class="cta-pill cta-glass" id="copy-phone-btn">Copy Number</button>
             </div>
           </section>
 
           <!-- Dedicated Section 2: WhatsApp -->
-          <section class="ceramic-card concierge-card" aria-labelledby="wa-title">
-            <div class="concierge-tag tag-wa">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <section class="glass-panel tilt-card contact-panel" data-tilt aria-labelledby="wa-heading">
+            <div class="contact-badge wa-badge">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              <span>WhatsApp Section</span>
+              <span>WHATSAPP SECTION</span>
             </div>
 
-            <h3 id="wa-title">Message on WhatsApp</h3>
-            <p class="concierge-copy">
-              Compose an optional note below and launch WhatsApp straight to <strong>78010 13752</strong>.
+            <h3 id="wa-heading">Send a <em>WhatsApp</em></h3>
+            <p class="contact-copy">
+              Write an optional note below or open WhatsApp directly to message <strong>78010 13752</strong>.
             </p>
 
-            <div class="number-box">
-              <span>WhatsApp Line</span>
+            <div class="contact-row-box">
+              <span>WHATSAPP LINE</span>
               <strong>78010 13752</strong>
             </div>
 
             <label for="wa-message" class="sr-only">WhatsApp message</label>
             <textarea
               id="wa-message"
-              class="wa-input"
+              class="dossier-textarea"
               rows="2"
               placeholder="Hi Paupalli Niharika, I visited your 3D portfolio and would like to connect!"
             ></textarea>
 
-            <div class="concierge-actions">
+            <div class="contact-btn-row">
               <a
                 href="https://wa.me/917801013752?text=Hi%20Paupalli%20Niharika%2C%20I%20visited%20your%203D%20portfolio%20and%20would%20like%20to%20connect!"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="pill-btn pill-wa"
+                class="cta-pill cta-wa"
                 id="whatsapp-link"
               >
-                Open WhatsApp Chat
+                Chat on WhatsApp &#8599;
               </a>
             </div>
           </section>
@@ -300,27 +627,53 @@
     </section>
   </main>
 
+  <!-- 3-Column Editorial Footer + Giant Watermark -->
   <footer class="site-footer">
-    <div class="container footer-row">
-      <span>Paupalli Niharika &bull; Software / Frontend Developer &bull; ChettuPalli</span>
-      <span>
-        <a href="tel:+917801013752">Call: 78010 13752</a> &middot;
-        <a href="https://wa.me/917801013752" target="_blank" rel="noopener noreferrer">WhatsApp: 78010 13752</a>
-      </span>
-    </div>
-  </footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup footer-brand">
+            <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-wordmark">Paupalli Niharika</span>
+          </div>
+          <p class="footer-about">
+            Software / Frontend Developer from ChettuPalli building responsive web interfaces, Python utilities, and SQL workflows.
+          </p>
+        </div>
 
-  <!-- Floating Bottom Spatial Dock (Replaces Top Navbar Links) -->
-  <nav class="floating-dock" aria-label="Quick Navigation">
-    <a href="#hero">Top</a>
-    <a href="#skills-stage">3D Skills</a>
-    <a href="#story">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+        <div>
+          <h4 class="footer-heading">QUICK NAVIGATION</h4>
+          <ul class="footer-nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">DIRECT CONTACT</h4>
+          <ul class="footer-nav-list">
+            <li><a href="tel:+917801013752">Call: 78010 13752</a></li>
+            <li><a href="https://wa.me/917801013752" target="_blank" rel="noopener noreferrer">WhatsApp: 78010 13752</a></li>
+            <li><span>Location: ChettuPalli</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Paupalli Niharika. All rights reserved.</span>
+        <a href="#home" class="top-btn">&uarr; Top</a>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">PAUPALLI NIHARIKA</div>
+  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

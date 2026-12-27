@@ -4,7 +4,7 @@
   "description": "3D Portfolio for Paupalli Niharika - Software / Frontend Developer",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js"
   }
 }
