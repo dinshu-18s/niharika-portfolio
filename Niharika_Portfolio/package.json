@@ -1,7 +1,7 @@
 {
   "name": "niharika-3d-portfolio",
   "version": "1.0.0",
-  "description": "3D Portfolio for Paupalli Niharika - Software / Frontend Developer",
+  "description": "3D Portfolio for Parupalli Niharika - Software / Frontend Developer",
   "private": true,
   "scripts": {
     "dev": "node scripts/dev-server.js",

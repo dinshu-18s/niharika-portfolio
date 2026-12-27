@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Paupalli Niharika — Cosmic Engineering Dossier 3D Portfolio Controller
+   Parupalli Niharika — Cosmic Engineering Dossier 3D Portfolio Controller
    - Default Theme: Midnight Aurora Dark (#060b16) + Warm Paper Light + Presets
    - Scroll-Spy Floating Nav + IntersectionObserver Section Reveals
    - Live Typewriter Role Pill + Interactive Skills Category Filter
@@ -251,7 +251,7 @@
 
   if (waInput && waLink) {
     const fallback =
-      "Hi Paupalli Niharika, I visited your 3D portfolio and would like to connect!";
+      "Hi Parupalli Niharika, I visited your 3D portfolio and would like to connect!";
     waInput.addEventListener("input", () => {
       const txt = waInput.value.trim() || fallback;
       waLink.href = `https://wa.me/917801013752?text=${encodeURIComponent(txt)}`;
