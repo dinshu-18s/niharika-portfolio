@@ -510,11 +510,11 @@ html[data-theme="light"] .icon-sun { display: none; }
   box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
 }
 
-/* Double-Ringed Orbital 3D Monogram Medallion */
+/* Double-Ringed Orbital 3D Portrait */
 .orbital-medallion {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 196px;
+  height: 196px;
   display: grid;
   place-items: center;
   margin-bottom: 24px;
@@ -529,14 +529,14 @@ html[data-theme="light"] .icon-sun { display: none; }
 
 .orbit-outer {
   border: 1.5px solid var(--grad-start);
-  opacity: 0.6;
+  opacity: 0.65;
   animation: spin-cw 20s linear infinite;
 }
 
 .orbit-inner {
   inset: 12px;
   border: 1.5px dashed var(--grad-end);
-  opacity: 0.75;
+  opacity: 0.78;
   animation: spin-ccw 28s linear infinite;
 }
 
@@ -551,17 +551,26 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 
 .medallion-core {
-  width: 122px;
-  height: 122px;
+  width: 146px;
+  height: 146px;
   border-radius: 50%;
+  overflow: hidden;
   background: radial-gradient(circle at 30% 30%, rgba(20, 241, 217, 0.22), var(--glass-strong));
-  border: 1.5px solid var(--border-hover);
-  box-shadow: 0 0 40px rgba(20, 241, 217, 0.18);
+  border: 2px solid var(--border-hover);
+  box-shadow: 0 0 42px rgba(20, 241, 217, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s ease-out;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 .medallion-letters {
